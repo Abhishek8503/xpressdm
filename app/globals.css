@@ -1,0 +1,55 @@
+@font-face { font-family: "Nacelle"; src: url("/fonts/Nacelle-Regular.otf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Nacelle"; src: url("/fonts/Nacelle-Light.otf"); font-weight: 300; font-style: normal; }
+@font-face { font-family: "Nacelle"; src: url("/fonts/Nacelle-SemiBold.otf"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Nacelle"; src: url("/fonts/Nacelle-Bold.otf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Nacelle"; src: url("/fonts/Nacelle-Black.otf"); font-weight: 900; font-style: normal; }
+@font-face { font-family: "Nacelle"; src: url("/fonts/Nacelle-Italic.otf"); font-weight: 400; font-style: italic; }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-gradient: linear-gradient(to right, #ff5f2d, #bf35ff);
+  }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+  }
+}
+
+@layer utilities {
+  .grad-text {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .grad-bg {
+    background: var(--brand-gradient);
+  }
+
+  .grad-border {
+    position: relative;
+    /* background: white; */
+  }
+
+  .grad-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding-top: 2px;
+    background: var(--brand-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .dark .grad-border {
+    background: #0d0608;
+  }
+}
